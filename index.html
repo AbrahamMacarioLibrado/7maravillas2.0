@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las 7 Maravillas del Mundo Moderno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --gold: #d4af37;
+            --light-gold: #f4e4a6;
+            --dark-gold: #b8941f;
+            --text-light: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --card-bg: #1a1a1a;
+        }
+        body { font-family: 'Lato', sans-serif; background-color: var(--dark-bg); color: var(--text-light); line-height: 1.7; padding-top: 80px; }
+        h1,h2,h3,h4,h5,.navbar-brand { font-family: 'Cinzel', serif; font-weight:700; }
+        .hero-section { background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.9)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80'); background-size:cover; background-position:center; background-attachment:fixed; color:white; padding:160px 0 100px; text-align:center; position:relative; overflow:hidden; }
+        .hero-section:before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background: radial-gradient(circle at center, transparent 0%, var(--dark-bg) 70%); z-index:1; }
+        .hero-content { position:relative; z-index:2; }
+        .hero-title { font-size:4rem; margin-bottom:1.5rem; text-shadow:2px 2px 8px rgba(0,0,0,0.7); background: linear-gradient(to right,var(--gold),var(--light-gold)); -webkit-text-fill-color:transparent; letter-spacing:2px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-subtitle { font-size:1.5rem; max-width:700px; margin:0 auto 2rem; color:var(--text-light); }
+        .section-title { text-align:center; margin:60px 0 40px; position:relative; }
+        .section-title h2 { font-size:2.5rem; display:inline-block; padding-bottom:15px; position:relative; color:var(--gold); }
+        .section-title h2:after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:100px; height:3px; background:var(--gold); }
+        .navbar { background-color: rgba(10,10,10,0.9); backdrop-filter: blur(10px); padding:15px 0; transition: all .3s ease; position:fixed; top:0; width:100%; z-index: 999; }
+        .navbar-brand { font-size:1.8rem; color:var(--gold) !important; }
+        .nav-link { color:var(--text-light) !important; font-weight:500; margin:0 10px; position:relative; transition: color .3s ease; }
+        .nav-link:after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background:var(--gold); transition: width .3s ease; }
+        .nav-link:hover, .nav-link.active { color:var(--gold) !important; }
+        .nav-link:hover:after, .nav-link.active:after { width:100%; }
+        .wonder-card { background-color: var(--card-bg); border-radius:10px; overflow:hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: all .4s ease; margin-bottom:30px; height:100%; border:1px solid rgba(212,175,55,0.1); }
+        .wonder-card:hover { transform:translateY(-10px); box-shadow:0 15px 40px rgba(212,175,55,0.2); border-color: rgba(212,175,55,0.3); }
+        .card-image { height:250px; overflow:hidden; position:relative; }
+        .card-image img { width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+        .wonder-card:hover .card-image img { transform: scale(1.1); }
+        .card-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(10,10,10,0.9)); padding:20px; color:white; }
+        .card-number { position:absolute; top:15px; right:15px; background:var(--gold); color:var(--dark-bg); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.2rem; font-family:'Cinzel',serif; }
+        .card-body { padding:25px; }
+        .card-title { color:var(--gold); font-size:1.5rem; margin-bottom:15px; font-family:'Cinzel',serif; }
+        .card-text { color:var(--text-muted); margin-bottom:20px; }
+        .feature-list { list-style:none; padding:0; margin:0; }
+        .feature-list li { margin-bottom:10px; padding-left:25px; position:relative; color:var(--text-light); }
+        .feature-list li:before { content:'✦'; color:var(--gold); position:absolute; left:0; }
+        .travel-section { background: linear-gradient(to bottom, var(--dark-bg), #151515); padding:60px 0; }
+        .travel-card { background:var(--card-bg); border-radius:10px; padding:30px; margin-bottom:30px; border:1px solid rgba(212,175,55,0.1); transition: all .3s ease; height:100%; }
+        .travel-card:hover { transform:translateY(-5px); border-color: rgba(212,175,55,0.3); box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+        .travel-card h4 { color:var(--gold); margin-bottom:15px; font-family:'Cinzel',serif; }
+        .travel-price { font-size:1.8rem; color:var(--gold); font-weight:bold; margin:15px 0; font-family:'Cinzel',serif; }
+        .travel-features { list-style:none; padding:0; margin:20px 0; }
+        .travel-features li { margin-bottom:8px; color:var(--text-muted); }
+        .travel-features li i { color:var(--gold); margin-right:10px; }
+        .btn-gold { background: linear-gradient(to right, var(--gold), var(--dark-gold)); color:var(--dark-bg); border:none; padding:12px 25px; border-radius:30px; font-weight:bold; transition: all .3s ease; font-family:'Cinzel',serif; letter-spacing:1px; }
+        .btn-gold:hover { transform:translateY(-3px); box-shadow:0 5px 15px rgba(212,175,55,0.4); color:var(--dark-bg); }
+        .map-section { padding:80px 0; background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80'); background-size:cover; background-position:center; background-attachment:fixed; position:relative; }
+        .map-section:before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background: rgba(10,10,10,0.85); }
+        .route-card { background:var(--card-bg); border-radius:10px; padding:25px; margin-bottom:25px; border-left:4px solid var(--gold); }
+        footer { background:#0a0a0a; padding:60px 0 30px; border-top:1px solid rgba(212,175,55,0.1); }
+        .footer-title { color:var(--gold); font-family:'Cinzel',serif; margin-bottom:20px; font-size:1.5rem; }
+        .footer-links { list-style:none; padding:0; }
+        .footer-links li { margin-bottom:10px; }
+        .footer-links a { color:var(--text-muted); text-decoration:none; transition: color .3s ease; }
+        .social-icons { display:flex; gap:15px; margin-top:20px; }
+        .social-icons a { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:var(--card-bg); color:var(--text-light); transition: all .3s ease; }
+        .copyright { text-align:center; margin-top:50px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); color:var(--text-muted); font-size:.9rem; }
+        
+        /* Estilos para el panel de administración */
+        .admin-panel { background: var(--card-bg); border-radius: 10px; padding: 30px; margin: 30px 0; border: 1px solid rgba(212,175,55,0.3); }
+        .admin-panel h3 { color: var(--gold); margin-bottom: 25px; }
+        .admin-controls { margin-bottom: 30px; }
+        .admin-form { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text-light); }
+        .form-control { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid rgba(212,175,55,0.3); background: rgba(0,0,0,0.3); color: var(--text-light); }
+        .btn-danger { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+        .btn-danger:hover { background: #c82333; }
+        .admin-actions { display: flex; gap: 10px; }
+        .admin-only { display: none; }
+        .admin-logged-in .admin-only { display: block; }
+        
+        @media (max-width:768px) { .hero-title { font-size:2.5rem; } .hero-subtitle { font-size:1.2rem; } }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">7 Maravillas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#maravillas">Maravillas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#viajes">Viajes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rutas">Rutas</a></li>
+                    <li class="nav-item"><a class="nav-link admin-only" href="#admin">Panel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+
+                <!-- Right side: login/register or user -->
+                <ul class="navbar-nav ms-auto" id="nav-auth-area">
+                    <!-- JS rellenará aquí -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div class="container hero-content">
+            <h1 class="hero-title">LAS 7 MARAVILLAS DEL MUNDO MODERNO</h1>
+            <p class="hero-subtitle">Descubre los monumentos más extraordinarios creados por la humanidad y emprende un viaje a través de la historia, la cultura y la arquitectura excepcional.</p>
+            <a href="#maravillas" class="btn btn-gold btn-lg">Explorar Maravillas</a>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <h2 class="section-title">Una Selección Global</h2>
+                <p class="lead">Las 7 Maravillas del Mundo Moderno son una selección de monumentos arquitectónicos que destacan por su impresionante diseño, significado histórico y relevancia cultural...</p>
+                <p>La iniciativa comenzó en el año 2000 y el resultado final se anunció el 7 de julio de 2007 (07/07/07).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maravillas en Cards -->
+    <section class="container py-5" id="maravillas">
+        <h2 class="section-title">Las 7 Maravillas</h2>
+        <div class="row" id="wonders-container">
+            <!-- Las maravillas se cargarán dinámicamente aquí -->
+        </div>
+    </section>
+
+    <!-- Panel de Administración -->
+    <section class="container admin-only" id="admin">
+        <div class="admin-panel">
+            <h3>Panel de Administración</h3>
+            
+            <div class="admin-controls">
+                <h4>Agregar Nueva Maravilla</h4>
+                <form id="add-wonder-form" class="admin-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wonder-name">Nombre</label>
+                                <input type="text" id="wonder-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-country">País</label>
+                                <input type="text" id="wonder-country" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-image">URL de la Imagen</label>
+                                <input type="url" id="wonder-image" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wonder-description">Descripción</label>
+                                <textarea id="wonder-description" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="wonder-features">Características (una por línea)</label>
+                                <textarea id="wonder-features" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold">Agregar Maravilla</button>
+                </form>
+            </div>
+            
+            <div class="admin-controls">
+                <h4>Gestionar Maravillas Existentes</h4>
+                <div id="admin-wonders-list">
+                    <!-- Las maravillas para administrar se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opciones de Viaje -->
+    <section class="travel-section" id="viajes">
+        <div class="container">
+            <h2 class="section-title">Experiencias de Viaje</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="travel-card">
+                        <h4>Tour Esencial</h4>
+                        <p>Perfecto para viajeros que buscan una experiencia auténtica sin complicaciones</p>
+                        <div class="travel-price">$2,500 MXN</div>
+                        <ul class="travel-features">
+                            <li><i class="fas fa-check"></i> 3 maravillas a elegir</li>
+                            <li><i class="fas fa-check"></i> Alojamiento en hoteles 3*</li>
+                            <li><i class="fas fa-check"></i> Guías locales expertos</li>
+                            <li><i class="fas fa-check"></i> Desayunos incluidos</li>
+                            <li><i class="fas fa-check"></i> Transporte entre destinos</li>
+                        </ul>
+                        <button class="btn btn-gold w-100 requires-login">Reservar Ahora</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="travel-card">
+                        <h4>Expedición Completa</h4>
+                        <p>La experiencia definitiva para descubrir las 7 maravillas en un viaje épico</p>
+                        <div class="travel-price">$9,800 MXN</div>
+                        <ul class="travel-features">
+                            <li><i class="fas fa-check"></i> Las 7 maravillas del mundo</li>
+                            <li><i class="fas fa-check"></i> Alojamiento en hoteles 4* y 5*</li>
+                            <li><i class="fas fa-check"></i> Guías especializados en cada destino</li>
+                            <li><i class="fas fa-check"></i> Pensión completa premium</li>
+                            <li><i class="fas fa-check"></i> Vuelos domésticos incluidos</li>
+                        </ul>
+                        <button class="btn btn-gold w-100 requires-login">Reservar Ahora</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="travel-card">
+                        <h4>Viaje de Lujo</h4>
+                        <p>Una experiencia exclusiva con los más altos estándares de confort y servicio</p>
+                        <div class="travel-price">$18,500 MXN</div>
+                        <ul class="travel-features">
+                            <li><i class="fas fa-check"></i> Acceso VIP a todas las maravillas</li>
+                            <li><i class="fas fa-check"></i> Hoteles de lujo y resorts boutique</li>
+                            <li><i class="fas fa-check"></i> Guías privados y experiencias exclusivas</li>
+                            <li><i class="fas fa-check"></i> Gastonomía gourmet incluida</li>
+                            <li><i class="fas fa-check"></i> Traslados en vehículo privado</li>
+                        </ul>
+                        <button class="btn btn-gold w-100 requires-login">Reservar Ahora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa de Rutas -->
+    <section class="map-section" id="rutas">
+        <div class="container map-container">
+            <h2 class="section-title">Rutas de Exploración</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="route-card">
+                        <h5>Ruta Americana</h5>
+                        <p>Comienza en México con Chichén Itzá, continúa hacia Perú para explorar Machu Picchu y finaliza en Brasil con el Cristo Redentor.</p>
+                        <p><strong>Duración:</strong> 15 días</p>
+                        <p><strong>Época recomendada:</strong> Noviembre - Abril</p>
+                    </div>
+                    <div class="route-card">
+                        <h5>Ruta Euroasiática</h5>
+                        <p>Comienza en Italia con el Coliseo Romano, sigue hacia Jordania para descubrir Petra, continúa en India con el Taj Mahal y finaliza en China con la Gran Muralla.</p>
+                        <p><strong>Duración:</strong> 21 días</p>
+                        <p><strong>Época recomendada:</strong> Marzo - Mayo / Septiembre - Noviembre</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="route-card">
+                        <h5>Ruta Completa</h5>
+                        <p>La aventura definitiva que recorre las 7 maravillas en un viaje épico alrededor del mundo.</p>
+                        <p><strong>Duración:</strong> 30 días</p>
+                        <p><strong>Itinerario:</strong> México → Perú → Brasil → Italia → Jordania → India → China</p>
+                    </div>
+                    <div class="route-card">
+                        <h5>Ruta Personalizada</h5>
+                        <p>Diseña tu propia ruta según tus intereses y tiempo disponible. Nuestros expertos te ayudarán a crear el viaje perfecto.</p>
+                        <p><strong>Duración:</strong> Flexible</p>
+                        <p><strong>Destinos:</strong> A tu elección</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="footer-title">7 Maravillas</h4>
+                    <p>Descubre los monumentos más extraordinarios creados por la humanidad y planifica tu viaje para visitarlos.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Enlaces</h5>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#maravillas">Maravillas</a></li>
+                        <li><a href="#viajes">Viajes</a></li>
+                        <li><a href="#rutas">Rutas</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Destinos</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Chichén Itzá</a></li>
+                        <li><a href="#">Cristo Redentor</a></li>
+                        <li><a href="#">Coliseo Romano</a></li>
+                        <li><a href="#">Gran Muralla China</a></li>
+                        <li><a href="#">Machu Picchu</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contacto</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> info@7maravillas.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Viaje alrededor del mundo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 7 Maravillas del Mundo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales de Registro / Login -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="authModalLabel">Iniciar sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="auth-alert"></div>
+
+                    <!-- Formas: se alterna con JS -->
+                    <form id="login-form" class="auth-form">
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="login-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button type="submit" class="btn btn-gold">Entrar</button>
+                            <button type="button" class="btn btn-link text-decoration-none" id="show-register">Crear cuenta</button>
+                        </div>
+                    </form>
+
+                    <form id="register-form" class="auth-form d-none">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="reg-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="reg-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="reg-password" required minlength="6">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirmar contraseña</label>
+                            <input type="password" class="form-control" id="reg-password2" required minlength="6">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button type="submit" class="btn btn-gold">Registrar</button>
+                            <button type="button" class="btn btn-link text-decoration-none" id="show-login">Ya tengo cuenta</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librerías -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // ---------- Datos iniciales de las maravillas ----------
+    const initialWonders = [
+        {
+            id: 1,
+            name: "Chichén Itzá",
+            country: "México",
+            image: "1.jpg",
+            description: "Antigua ciudad maya famosa por su pirámide escalonada 'El Castillo'.",
+            features: [
+                "Construida entre los años 800 y 1100 d.C.",
+                "Centro ceremonial y político de la civilización maya",
+                "Declarada Patrimonio de la Humanidad por la UNESCO"
+            ]
+        },
+        {
+            id: 2,
+            name: "Cristo Redentor",
+            country: "Brasil",
+            image: "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Estatua de Jesús de Nazaret en Río de Janeiro.",
+            features: [
+                "30 metros de altura sobre un pedestal de 8 metros",
+                "Construida entre 1926 y 1931",
+                "Símbolo del cristianismo y de la ciudad de Río de Janeiro"
+            ]
+        },
+        {
+            id: 3,
+            name: "Coliseo Romano",
+            country: "Italia",
+            image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Anfiteatro del Imperio Romano.",
+            features: [
+                "Capacidad para 50,000 espectadores",
+                "Escenario de luchas de gladiadores y espectáculos públicos",
+                "Uno de los monumentos más famosos de la antigüedad clásica"
+            ]
+        },
+        {
+            id: 4,
+            name: "Gran Muralla China",
+            country: "China",
+            image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Fortificación china construida entre el siglo V a.C. y el siglo XVI.",
+            features: [
+                "Más de 21,000 km de longitud",
+                "Estructura arquitectónica masiva",
+                "Visible desde el espacio (mito popular)"
+            ]
+        },
+        {
+            id: 5,
+            name: "Machu Picchu",
+            country: "Perú",
+            image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Antigua ciudad inca en los Andes.",
+            features: [
+                "Ubicada a 2,430 metros sobre el nivel del mar",
+                "Redescubierta en 1911 por Hiram Bingham",
+                "Ejemplo excepcional de arquitectura inca"
+            ]
+        },
+        {
+            id: 6,
+            name: "Petra",
+            country: "Jordania",
+            image: "2.jpg",
+            description: "Ciudad arqueológica excavada en roca.",
+            features: [
+                "Capital del reino nabateo",
+                "Fundada alrededor del 300 a.C.",
+                "Conocida como 'la ciudad rosa'"
+            ]
+        },
+        {
+            id: 7,
+            name: "Taj Mahal",
+            country: "India",
+            image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            description: "Mausoleo de mármol blanco construido por Shah Jahan.",
+            features: [
+                "Considerado la joya del arte musulmán en India",
+                "Combinación de arquitectura persa, islámica e india",
+                "Hecho principalmente de mármol blanco"
+            ]
+        }
+    ];
+
+    // ---------- Utilidades de almacenamiento y hash ----------
+    async function hashPassword(password) {
+        const enc = new TextEncoder();
+        const data = enc.encode(password);
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        // convertir ArrayBuffer a hex
+        const hashArray = Array.from(new Uint8Array(hash));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getUsers() {
+        try {
+            return JSON.parse(localStorage.getItem('mm_users') || '[]');
+        } catch (e) {
+            return [];
+        }
+    }
+    function saveUsers(users) {
+        localStorage.setItem('mm_users', JSON.stringify(users));
+    }
+    function setCurrentUser(email) {
+        localStorage.setItem('mm_current_user', email);
+    }
+    function getCurrentUser() {
+        return localStorage.getItem('mm_current_user');
+    }
+    function clearCurrentUser() {
+        localStorage.removeItem('mm_current_user');
+    }
+    function findUserByEmail(email) {
+        return getUsers().find(u => u.email.toLowerCase() === email.toLowerCase());
+    }
+
+    // ---------- Gestión de maravillas ----------
+    function getWonders() {
+        try {
+            const stored = JSON.parse(localStorage.getItem('mm_wonders'));
+            return stored && stored.length ? stored : initialWonders;
+        } catch (e) {
+            return initialWonders;
+        }
+    }
+
+    function saveWonders(wonders) {
+        localStorage.setItem('mm_wonders', JSON.stringify(wonders));
+    }
+
+    function addWonder(wonder) {
+        const wonders = getWonders();
+        // Asignar un ID único
+        const newId = wonders.length > 0 ? Math.max(...wonders.map(w => w.id)) + 1 : 1;
+        wonder.id = newId;
+        wonders.push(wonder);
+        saveWonders(wonders);
+        renderWonders();
+        renderAdminWonders();
+        return wonder;
+    }
+
+    function deleteWonder(id) {
+        const wonders = getWonders();
+        const updatedWonders = wonders.filter(w => w.id !== id);
+        saveWonders(updatedWonders);
+        renderWonders();
+        renderAdminWonders();
+    }
+
+    // ---------- Renderizado de maravillas ----------
+    function renderWonders() {
+        const container = document.getElementById('wonders-container');
+        const wonders = getWonders();
+        
+        container.innerHTML = '';
+        
+        wonders.forEach((wonder, index) => {
+            const featuresHtml = wonder.features.map(f => `<li>${escapeHtml(f)}</li>`).join('');
+            
+            const cardHtml = `
+                <div class="col-md-6 col-lg-4">
+                    <div class="wonder-card">
+                        <div class="card-image">
+                            <img src="${escapeHtml(wonder.image)}" alt="${escapeHtml(wonder.name)}">
+                            <div class="card-overlay"><h5>${escapeHtml(wonder.name)}</h5><p>${escapeHtml(wonder.country)}</p></div>
+                            <div class="card-number">${index + 1}</div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">${escapeHtml(wonder.description)}</p>
+                            <ul class="feature-list">
+                                ${featuresHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML += cardHtml;
+        });
+    }
+
+    function renderAdminWonders() {
+        const container = document.getElementById('admin-wonders-list');
+        const wonders = getWonders();
+        
+        container.innerHTML = '';
+        
+        if (wonders.length === 0) {
+            container.innerHTML = '<p>No hay maravillas para mostrar.</p>';
+            return;
+        }
+        
+        wonders.forEach(wonder => {
+            const wonderHtml = `
+                <div class="admin-wonder-item" style="background: rgba(0,0,0,0.2); padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h5>${escapeHtml(wonder.name)}</h5>
+                        <p class="mb-0">${escapeHtml(wonder.country)}</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-danger" onclick="deleteWonder(${wonder.id})">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML += wonderHtml;
+        });
+    }
+
+    // ---------- UI: navbar auth area ----------
+    const navAuthArea = document.getElementById('nav-auth-area');
+
+    function renderNav() {
+        const currentEmail = getCurrentUser();
+        navAuthArea.innerHTML = '';
+        
+        // Verificar si el usuario actual es administrador
+        const isAdmin = currentEmail && findUserByEmail(currentEmail)?.isAdmin;
+        
+        if (isAdmin) {
+            document.body.classList.add('admin-logged-in');
+        } else {
+            document.body.classList.remove('admin-logged-in');
+        }
+        
+        if (currentEmail) {
+            const user = findUserByEmail(currentEmail);
+            const name = user?.name || currentEmail;
+            const adminBadge = isAdmin ? ' <span class="badge bg-warning text-dark">Admin</span>' : '';
+            
+            navAuthArea.innerHTML = `
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle"></i> ${escapeHtml(name)}${adminBadge}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="#perfil" id="view-profile">Ver perfil</a></li>
+                        ${isAdmin ? '<li><a class="dropdown-item" href="#admin">Panel Admin</a></li>' : ''}
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logout-btn">Cerrar sesión</a></li>
+                    </ul>
+                </li>
+            `;
+        } else {
+            navAuthArea.innerHTML = `
+                <li class="nav-item"><a class="nav-link" href="#" id="open-login">Iniciar sesión</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" id="open-register">Registrarse</a></li>
+            `;
+        }
+
+        // pegado de listeners
+        const openLogin = document.getElementById('open-login');
+        if (openLogin) openLogin.addEventListener('click', e => { e.preventDefault(); showAuth('login'); });
+
+        const openRegister = document.getElementById('open-register');
+        if (openRegister) openRegister.addEventListener('click', e => { e.preventDefault(); showAuth('register'); });
+
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) logoutBtn.addEventListener('click', e => { e.preventDefault(); logout(); });
+    }
+
+    // Escape simple html to avoid injection in display
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
+    }
+
+    // ---------- Modales y formularios ----------
+    const authModal = new bootstrap.Modal(document.getElementById('authModal'));
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const authAlert = document.getElementById('auth-alert');
+    const authModalLabel = document.getElementById('authModalLabel');
+
+    function showAuth(which = 'login', message = '') {
+        // toggle visibility
+        if (which === 'login') {
+            loginForm.classList.remove('d-none');
+            registerForm.classList.add('d-none');
+            authModalLabel.textContent = 'Iniciar sesión';
+        } else {
+            loginForm.classList.add('d-none');
+            registerForm.classList.remove('d-none');
+            authModalLabel.textContent = 'Crear cuenta';
+        }
+        authAlert.innerHTML = message ? alertHtml('info', message) : '';
+        authModal.show();
+    }
+
+    document.getElementById('show-register').addEventListener('click', () => showAuth('register'));
+    document.getElementById('show-login').addEventListener('click', () => showAuth('login'));
+
+    function alertHtml(type, text) {
+        // type: 'success','danger','warning','info'
+        return `<div class="alert alert-${type} alert-dismissible" role="alert">${escapeHtml(text)}<button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Cerrar"></button></div>`;
+    }
+
+    // ---------- Registro ----------
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const pwd = document.getElementById('reg-password').value;
+        const pwd2 = document.getElementById('reg-password2').value;
+
+        if (!name || !email || !pwd) {
+            authAlert.innerHTML = alertHtml('warning','Completa todos los campos.');
+            return;
+        }
+        if (pwd !== pwd2) {
+            authAlert.innerHTML = alertHtml('danger','Las contraseñas no coinciden.');
+            return;
+        }
+        if (findUserByEmail(email)) {
+            authAlert.innerHTML = alertHtml('danger','Ya existe una cuenta con ese correo.');
+            return;
+        }
+
+        const pwdHash = await hashPassword(pwd);
+        const users = getUsers();
+        
+        // El primer usuario se convierte en administrador
+        const isAdmin = users.length === 0;
+        
+        users.push({ name, email, passwordHash: pwdHash, isAdmin });
+        saveUsers(users);
+        setCurrentUser(email);
+        renderNav();
+        authModal.hide();
+        showToast('Registro completado. ¡Bienvenido, ' + name + '!' + (isAdmin ? ' Eres administrador.' : ''));
+        registerForm.reset();
+    });
+
+    // ---------- Login ----------
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pwd = document.getElementById('login-password').value;
+        const user = findUserByEmail(email);
+        if (!user) {
+            authAlert.innerHTML = alertHtml('danger','Usuario no encontrado.');
+            return;
+        }
+        const pwdHash = await hashPassword(pwd);
+        if (pwdHash !== user.passwordHash) {
+            authAlert.innerHTML = alertHtml('danger','Contraseña incorrecta.');
+            return;
+        }
+        setCurrentUser(email);
+        renderNav();
+        authModal.hide();
+        loginForm.reset();
+        showToast('Has iniciado sesión como ' + user.name + (user.isAdmin ? ' (Administrador)' : ''));
+    });
+
+    // ---------- Logout ----------
+    function logout() {
+        clearCurrentUser();
+        renderNav();
+        showToast('Sesión cerrada.');
+    }
+
+    // ---------- Protege botones de reserva (requires-login) ----------
+    function initRequireLoginButtons() {
+        document.querySelectorAll('.requires-login').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const current = getCurrentUser();
+                if (!current) {
+                    e.preventDefault();
+                    showAuth('login', 'Debes iniciar sesión para reservar.');
+                } else {
+                    // Simulación de reserva: aquí podrías agregar flujo real (ej. checkout) si hubiese backend.
+                    e.preventDefault();
+                    showToast('Reserva simulada: gracias por reservar, ' + (findUserByEmail(current)?.name || current) + '!');
+                }
+            });
+        });
+    }
+
+    // ---------- Agregar nueva maravilla ----------
+    document.getElementById('add-wonder-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('wonder-name').value.trim();
+        const country = document.getElementById('wonder-country').value.trim();
+        const image = document.getElementById('wonder-image').value.trim();
+        const description = document.getElementById('wonder-description').value.trim();
+        const featuresText = document.getElementById('wonder-features').value.trim();
+        
+        if (!name || !country || !image || !description || !featuresText) {
+            showToast('Por favor, completa todos los campos.');
+            return;
+        }
+        
+        const features = featuresText.split('\n').filter(f => f.trim() !== '');
+        
+        const newWonder = {
+            name,
+            country,
+            image,
+            description,
+            features
+        };
+        
+        addWonder(newWonder);
+        showToast('Maravilla agregada exitosamente: ' + name);
+        
+        // Limpiar el formulario
+        document.getElementById('add-wonder-form').reset();
+    });
+
+    // ---------- Toast simple ----------
+    function showToast(message = '') {
+        const t = document.createElement('div');
+        t.className = 'toast align-items-center text-bg-dark border-0 position-fixed';
+        t.style.right='20px'; t.style.bottom='20px'; t.style.zIndex = 1100;
+        t.setAttribute('role','alert'); t.setAttribute('aria-live','assertive'); t.setAttribute('aria-atomic','true');
+        t.innerHTML = `<div class="d-flex"><div class="toast-body">${escapeHtml(message)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+        document.body.appendChild(t);
+        const bsToast = new bootstrap.Toast(t, { delay: 3500 });
+        bsToast.show();
+        t.addEventListener('hidden.bs.toast', () => t.remove());
+    }
+
+    // ---------- Perfil (opcional) ----------
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'view-profile') {
+            e.preventDefault();
+            const cur = getCurrentUser();
+            const user = findUserByEmail(cur);
+            const msg = user ? `Nombre: ${user.name}\nCorreo: ${user.email}\n${user.isAdmin ? 'Rol: Administrador' : 'Rol: Usuario'}` : 'No hay perfil disponible.';
+            alert(msg);
+        }
+    });
+
+    // ---------- Inicio ----------
+    document.addEventListener('DOMContentLoaded', () => {
+        renderWonders();
+        renderNav();
+        initRequireLoginButtons();
+        
+        // Si no hay usuarios, crear un usuario administrador por defecto
+        const users = getUsers();
+        if (users.length === 0) {
+            // Crear un usuario administrador por defecto
+            const defaultAdmin = {
+                name: 'Administrador',
+                email: 'admin@7maravillas.com',
+                passwordHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', // 'admin' en SHA-256
+                isAdmin: true
+            };
+            users.push(defaultAdmin);
+            saveUsers(users);
+        }
+    });
+
+    // ---------- Prevención básica: no almacenar contraseñas en texto plano ----------
+    // Nota: localStorage no es seguro para datos sensibles en producción. Esto es para demo/sin backend.
+    </script>
+</body>
+</html>
